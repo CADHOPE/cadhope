@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CADHOPE - Engineering Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- For icons -->
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+        }
+        body {
+            font-family: Arial, sans-serif;
+            color: #003366; /* Dark blue */
+            background-color: #ffffff; /* White */
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        section {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        /* Header Styles */
+        header {
+            background-color: #003366; /* Dark blue */
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+        }
+        nav a {
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #ADD8E6; /* Light blue accent */
+        }
+        /* Hero Section (Home) */
+        .hero {
+            background: linear-gradient(to right, #003366, #ADD8E6);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background-color: #ADD8E6;
+            color: #003366;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #ffffff;
+            transform: scale(1.05);
+        }
+        /* Services Preview (Home) */
+        .services-preview {
+            text-align: center;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .service-card {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .service-card i {
+            font-size: 2rem;
+            color: #ADD8E6;
+            margin-bottom: 1rem;
+        }
+        /* About Us Section */
+        .about-intro {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .mission-vision {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .mission, .vision {
+            flex: 1;
+            padding: 1rem;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        .target-audience {
+            margin-bottom: 2rem;
+        }
+        .expertise {
+            list-style: none;
+            padding: 0;
+        }
+        .expertise li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #ADD8E6;
+        }
+        /* Services Section */
+        .services-section .services-grid {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        /* FAQ Section */
+        .faq-section {
+            text-align: center;
+        }
+        details {
+            margin: 1rem 0;
+            border: 1px solid #ADD8E6;
+            border-radius: 5px;
+            padding: 1rem;
+            background-color: #f9f9f9;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #003366;
+        }
+        summary:hover {
+            color: #ADD8E6;
+        }
+        /* Footer Styles */
+        footer {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .social-icons a {
+            margin: 0 0.5rem;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        .social-icons a:hover {
+            color: #ADD8E6;
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .mission-vision {
+                flex-direction: column;
+            }
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">CADHOPE</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="hero">
+            <h1>Engineering Simulation & Technical Project Solutions</h1>
+            <p>Empowering engineers with cutting-edge CAD and simulation services for innovative designs and reliable analyses.</p>
+            <div class="cta-buttons">
+                <a href="#about" class="btn">Get Started</a>
+                <a href="#about" class="btn">Learn More</a>
+            </div>
+        </div>
+        <div class="services-preview">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-thermometer-half"></i>
+                    <h3>Thermal Analysis</h3>
+                    <p>Simulate heat transfer and thermal behavior in designs.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Structural Analysis</h3>
+                    <p>Analyze stress, strain, and structural integrity.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-fire"></i>
+                    <h3>Thermo-Structural Analysis</h3>
+                    <p>Combined thermal and structural simulations.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-compress"></i>
+                    <h3>Pressure Analysis</h3>
+                    <p>Evaluate pressure effects on components.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-wind"></i>
+                    <h3>CFD – Pressure & Velocity Flow (ANSYS Fluent)</h3>
+                    <p>Computational fluid dynamics for flow analysis.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-drafting-compass"></i>
+                    <h3>CAD Designs (2D & 3D Modeling)</h3>
+                    <p>Precise 2D drafting and 3D modeling services.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about">
+        <div class="about-intro">
+            <h1>About CADHOPE</h1>
+            <p>CADHOPE is a leading provider of engineering simulation and technical project solutions, specializing in CAD designs and advanced analyses using tools like ANSYS.</p>
+        </div>
+        <div class="mission-vision">
+            <div class="mission">
+                <h2>Mission</h2>
+                <p>To deliver accurate, innovative engineering solutions that drive technological advancement and client success.</p>
+            </div>
+            <div class="vision">
+                <h2>Vision</h2>
+                <p>To be the go-to partner for engineers worldwide, fostering innovation through reliable simulations and designs.</p>
+            </div>
+        </div>
+        <div class="target-audience">
+            <h2>Target Audience</h2>
+            <ul>
+                <li>Engineering students seeking project support</li>
+                <li>R&D professionals in need of simulation expertise</li>
+                <li>Industries requiring custom CAD and analysis services</li>
+            </ul>
+        </div>
+        <h2>Technical Expertise</h2>
+        <ul class="expertise">
+            <li>Proficient in ANSYS Fluent for CFD</li>
+            <li>Expertise in thermal and structural simulations</li>
+            <li>Skilled in 2D/3D CAD modeling with industry-standard software</li>
+            <li>Experience in pressure and thermo-structural analyses</li>
+        </ul>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <h1>Our Services</h1>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-thermometer-half"></i>
+                <h3>Thermal Analysis</h3>
+                <p>Detailed simulations of heat conduction, convection, and radiation to optimize thermal performance in designs.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-cogs"></i>
+                <h3>Structural Analysis</h3>
+                <p>Finite element analysis for stress, strain, and deformation under various loads.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-fire"></i>
+                <h3>Thermo-Structural Analysis</h3>
+                <p>Integrated analysis combining thermal effects with structural integrity assessments.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-compress"></i>
+                <h3>Pressure Analysis</h3>
+                <p>Evaluation of pressure-induced stresses and failure modes in pressurized systems.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-wind"></i>
+                <h3>CFD (ANSYS Fluent)</h3>
+                <p>Computational fluid dynamics for simulating pressure, velocity, and flow behaviors.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-drafting-compass"></i>
+                <h3>CAD Designs (2D & 3D Modeling)</h3>
+                <p>Precise 2D drafting and 3D modeling services, including assemblies and detailed drawings.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+        <h1>Frequently Asked Questions</h1>
+        <details>
+            <summary>What software tools do you use?</summary>
+            <p>We primarily use ANSYS Fluent for CFD, along with other industry-standard CAD and simulation tools.</p>
+        </details>
+        <details>
+            <summary>Do you support academic projects?</summary>
+            <p>Yes, we provide tailored support for engineering students on academic projects and theses.</p>
+        </details>
+        <details>
+            <summary>Can industries approach CADHOPE?</summary>
+            <p>Absolutely, we serve industries across various sectors for custom CAD and analysis needs.</p>
+        </details>
+        <details>
+            <summary>What deliverables are provided?</summary>
+            <p>Deliverables include simulation reports, CAD models, analysis results, and detailed documentation.</p>
+        </details>
+        <details>
+            <summary>How long does a project take?</summary>
+            <p>Project timelines vary based on complexity, typically ranging from 1-4 weeks.</p>
+        </details>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <p><strong>Contact:</strong> Phone: +1-123-456-7890 | Email: cadhope18@gmail.com | Location: Karnataka, India</p>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+        <p>&copy; 2026 CADHOPE. All rights reserved.</p>
+    </footer>
+</body>
+</html>
